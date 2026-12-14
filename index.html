@@ -173,6 +173,11 @@ html,body,:fullscreen{margin:0;padding:0;border:0;overflow:hidden;width:100%;hei
  #menu #outfit[aria-expanded=false]+#options{display:none}
  #menu #options article button{min-height:40px}
 }
+@media (orientation:portrait) and (max-width:384px){
+ #menu #log span{display:none}
+ #menu #log{text-transform:capitalize;min-width:44px;top:51px}
+ #menu h1{font-size:8vw}
+}
 @media (orientation:portrait) and (max-width:350px){
  #menu #log{font-size:11px;top:50px}
  #menu .head small{font-size:8px}
@@ -206,12 +211,12 @@ html,body,:fullscreen{margin:0;padding:0;border:0;overflow:hidden;width:100%;hei
 </defs>
 <path fill="url(#soundings)" d="M0 0H340V94H0Z"/>
 <g stroke="#794222" fill="none"><use href="#isles" stroke-width="8" opacity=".16"/><use href="#isles" stroke-width="4" opacity=".24"/><use href="#isles" fill="#c4a46b"/><use href="#isles" fill="url(#hatch)"/></g>
-<path d="M165 71Q190 78 207 55T249 55T294 35" fill="none" stroke="#942b18" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<path d="M165 71Q198 79 222 63T262 53T294 35" fill="none" stroke="#942b18" stroke-width="2.2" stroke-dasharray="4 5" stroke-linecap="round"/>
 <circle cx="165" cy="71" r="3.2" fill="#7d2915"/>
 <path d="M285 25l19 17m-18 1 17-19" stroke="#8f2312" stroke-width="3.7"/>
 </svg>
 <svg id="windrose" aria-hidden="true" viewBox="-92 -92 184 184"><use href="#roseSymbol"/></svg>
-<div class="head"><small>✦ &nbsp; The Western Reach</small><button id="log">Captain’s log</button></div><h1>Ship <i>Threejp</i></h1>
+<div class="head"><small>✦ &nbsp; The Western Reach</small><button id="log" aria-label="Captain’s log"><span>Captain’s </span>log</button></div><h1>Ship <i>Threejp</i></h1>
 <div id="questRow"><button id="newQuest">✦ &nbsp; Treasure quest · Black Pearl<em>Gather supplies, seize the treasure and escape the Harrier</em></button><button hidden id="continueQuest">Continue from dock</button></div>
 <button id="outfit" aria-controls="options" aria-expanded="false">Voyage settings <i id="selection"></i></button><div id="options"><p id="summary"></p><article><button id="long">Ocean voyage</button><button id="short">Short passage</button></article>
 <label>Choose your ship</label><article id="fleet"><button><svg viewBox="0 0 96 56" aria-hidden="true" fill="currentColor"><path d="M9 37Q42 44 83 35L76 45Q48 51 22 47Z M7 51Q25 48 44 51T91 50Q64 56 45 53T7 51"/><path stroke="currentColor" stroke-width="2" d="M22 40L3 31"/><path d="M15 34L43 11L40 36Z"/><g transform="translate(44 1) scale(1)"><path d="M0 40V2H2V40ZM2 3L15 6 2 8Z"/><path d="M4 10L32 35H4Q10 22 4 10Z"/></g></svg>Sloop</button><button><svg viewBox="0 0 96 56" aria-hidden="true" fill="currentColor"><path d="M9 37Q42 44 83 35L76 45Q48 51 22 47Z M7 51Q25 48 44 51T91 50Q64 56 45 53T7 51"/><path stroke="currentColor" stroke-width="2" d="M22 40L3 31"/><path d="M15 34L33 11L30 36Z"/><g transform="translate(33 1) scale(1)"><path d="M0 40V2H2V40ZM2 3L15 6 2 8Z"/><path d="M-9 10H10Q7 16 12 21H-8Q-12 16 -9 10ZM-11 23H12Q9 29 14 35H-10Q-15 29 -11 23Z"/></g><g transform="translate(61 1) scale(1)"><path d="M0 40V2H2V40ZM2 3L15 6 2 8Z"/><path d="M-9 10H10Q7 16 12 21H-8Q-12 16 -9 10ZM-11 23H12Q9 29 14 35H-10Q-15 29 -11 23Z"/></g></svg>Brig</button><button><svg viewBox="0 0 96 56" aria-hidden="true" fill="currentColor"><path d="M9 37Q42 44 83 35L76 45Q48 51 22 47Z M7 51Q25 48 44 51T91 50Q64 56 45 53T7 51"/><path stroke="currentColor" stroke-width="2" d="M22 40L3 31"/><path d="M15 34L28 11L26 36Z"/><g transform="translate(29 1) scale(0.81)"><path d="M0 40V2H2V40ZM2 3L15 6 2 8Z"/><path d="M-9 10H10Q7 16 12 21H-8Q-12 16 -9 10ZM-11 23H12Q9 29 14 35H-10Q-15 29 -11 23Z"/></g><g transform="translate(52 1) scale(0.81)"><path d="M0 40V2H2V40ZM2 3L15 6 2 8Z"/><path d="M-9 10H10Q7 16 12 21H-8Q-12 16 -9 10ZM-11 23H12Q9 29 14 35H-10Q-15 29 -11 23Z"/></g><g transform="translate(74 9) scale(0.81)"><path d="M0 40V2H2V40ZM2 3L15 6 2 8Z"/><path d="M-9 10H10Q7 16 12 21H-8Q-12 16 -9 10ZM-11 23H12Q9 29 14 35H-10Q-15 29 -11 23Z"/></g></svg>Galleon</button></article><p id="spec"></p>
