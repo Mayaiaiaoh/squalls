@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Squalls • Western Reach 0.42</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Squalls • Western Reach 0.43</title>
 <meta name="theme-color" content="#041d31">
 <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" sizes="any">
@@ -440,13 +440,14 @@ canvas,#game,#game *{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 <button aria-label="Row Boat"><svg viewBox="0 0 96 56" aria-hidden="true" fill="currentColor"><path d="M8 26Q43 35 88 26L75 43Q44 49 19 42ZM17 4L72 47 81 48 78 41 20 2ZM76 3L18 41 13 49 23 47 79 6Z"/></svg>Row Boat</button>
 <button aria-label="Kite Board"><svg viewBox="0 0 96 56" aria-hidden="true" fill="currentColor"><path d="M9 24C15-4 72-6 86 22Q50 3 9 24ZM8 46Q45 54 83 41L73 49 19 54ZM38 30L31 38 37 47 41 46 38 40 47 36 54 46 60 45 50 30ZM39 25a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/><path d="M10 23L45 34 85 21" fill="none" stroke="currentColor" stroke-width="2"/></svg>Kite Board</button></article><p id="spec"></p>
 <label>Conditions</label><article id="weather" aria-label="Sailing conditions"></article>
+<aside><label><input id="sound" type="checkbox" checked>Game audio</label><label><input id="noFog" type="checkbox">No fog</label><label><input id="lightning" type="checkbox">Lightning</label></aside>
+</div><p id="hint">Double-tap or F · Full screen &nbsp; H · Hide controls &nbsp; C · Deck view</p>
 <div id="questRow">
 <button id="newQuest" title="Gather supplies, claim the treasure and return to Copperhaven"><strong>Treasure Quest</strong><span>Black Pearl</span></button>
 <button id="pursuit" aria-pressed="false" title="Toggle the chase outside port for your selected craft"><strong>Black Petrel</strong><span>Pursuit · <b id="chaseStatus">Off</b></span></button>
 <button hidden id="continueQuest">Continue from dock</button>
 </div>
-<aside><label><input id="sound" type="checkbox" checked>Game audio</label><label><input id="noFog" type="checkbox">No fog</label><label><input id="lightning" type="checkbox">Lightning</label></aside>
-</div><p id="hint">Double-tap or F · Full screen &nbsp; H · Hide controls &nbsp; C · Deck view</p></section>
+</section>
 <div id="mark"><svg viewBox="-90 -90 180 180" aria-hidden="true"><use href="#roseSymbol"/></svg><small id="className"></small><i id="nameShip"></i><small>Drag to frame your departure</small></div>
 <div id="game" hidden><header><div><small id="leg"></small><b id="range"></b></div><div id="instrument"><div id="zoomer" role="group" aria-label="Wind compass and camera zoom"><button id="wider" aria-label="Zoom out">−</button><button id="magnification" aria-label="Reset camera zoom">1×</button><button id="closer" aria-label="Zoom in">+</button><span id="bearingDial" aria-hidden="true"></span><span id="wind" title="Wind direction">↑</span></div><small id="breeze"></small></div><div><button id="anchorKey" aria-label="Drop anchor" aria-pressed="false" title="Drop anchor (X)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2.4"/><path d="M12 7v15M7 10h10M2 14q1 6 10 8 9-2 10-8M2 18v-4l4 2m12 0 4-2v4"/></svg><span id="anchorLabel">Anchor</span></button><button id="mapKey"  aria-controls="chart">Map</button> <button id="view">Deck</button><button id="pause">Pause</button></div></header><button id="dock" hidden>Moor · E</button>
 <div id="threat" hidden><div><span id="warning"></span><div id="bar"><div id="grip"></div></div></div><button id="watch">Track · R</button></div><div id="notice"></div><div id="helm"></div><footer><button data-k="s" aria-label="Reduce power">−</button><div><small id="powerLabel">Sail · S / W</small><small id="course"></small><b id="speed"></b></div><button data-k="w" aria-label="Increase power">+</button></footer><button class="screenKey" aria-label="Full screen" id="seaFull"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/><path d="M9 3V9H3M21 9H15V3M15 21V15H21M3 15H9V21"/></svg></button></div>
@@ -590,7 +591,7 @@ canvas,#game,#game *{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 }
 #menu #departures :is(#roam,#rafting)[aria-pressed=false]{background:#ffedbd70;color:#543c22;box-shadow:none;border:1px solid #98642c}
 #menu #departures :is(#roam,#rafting)[aria-pressed=true]{background:#105467;color:#fff1bd;box-shadow:inset 0 0 0 3px #105467,inset 0 0 0 4px #d8c583}
-#menu.riverMenu :is(#options,#outfit,#hint){display:none!important}
+#menu.riverMenu :is(#questRow,#options,#outfit,#hint){display:none!important}
 #menu #riverSetup{min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;padding:9px 2px;border-top:1px solid #77451978}
 #menu #riverSetup label{margin:0;color:#713d19;font:bold 11px Georgia;letter-spacing:1.35px}
 #menu #riverDetails{line-height:1.25;text-wrap:balance;margin:7px 0;color:#15483f;font:bold 14px Georgia}
@@ -723,7 +724,8 @@ canvas,#game,#game *{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 </style>
 <style>
 #menu #options{display:block}
-#menu #questRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0}
+#menu #questRow{display:grid;order:4;flex:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:auto 0 0;padding-top:5px;border-top:1px solid #77451978}
+#menu #questRow #continueQuest{order:-1}
 #menu #questRow button{margin:0;width:100%;min-width:0;padding:7px 2px;min-height:48px;letter-spacing:0;border:1px solid #754727;box-shadow:inset 0 0 0 2px #ffedbd4d,inset 0 0 0 3px #a9783d99}
 #menu #questRow strong{display:block;font:bold clamp(12px,3.55vw,15px)/1.1 Georgia}
 #menu #questRow span{display:block;font:italic 13px/1.1 Georgia;margin-top:3px}
