@@ -5304,7 +5304,7 @@ void main(){
  vec2 q=(modelMatrix*vec4(position,1.)).xz;
  float bay=length(vec2(q.x,min(abs(q.y),abs(q.y+span))));
  if(havensOn<-.5) bay=min(length(q-vec2(15.,-45.)),length(q-vec2(${un[1].x}.,${un[1].z}.)));
- if(havensOn<-.5)bay=min(bay,max(0.,max(abs(q.x-${xs.x+75}.)-235.,abs(q.y-${xs.z-220}.)-245.)));
+ if(havensOn<-.5)bay=min(bay,max(0.,max(abs(q.x - (${xs.x+75}.))-235.,abs(q.y - (${xs.z-220}.))-245.)));
  if(havensOn<-.5)bay=min(bay,max(0.,length(q-vec2(${Tr.x}.,${Tr.z}.))-22.));
  if(havensOn>.5){
   bay=min(bay,max(0.,length(q-vec2(-250.,-3700.))-35.));
