@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Squalls • Kernow 0.68</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Squalls • Kernow 0.69</title>
 <meta name="theme-color" content="#041d31">
 <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" sizes="any">
@@ -665,6 +665,17 @@ canvas,#game,#game *{-webkit-user-select:none;user-select:none;-webkit-touch-cal
 #river #riverTime{font:700 clamp(17px,3vw,22px)/1.18 ui-monospace,monospace;letter-spacing:-1px;color:white;background:transparent;border:none;margin:auto;padding:0 8px;min-height:0;text-shadow:inherit}
 #chart .chartHead>div{min-width:0;flex:1}
 #chart .chartHead #charted{overflow-wrap:anywhere}
+@media (orientation:landscape){
+ /* Give the name its intrinsic width before sharing space with the bearing. */
+ #chart .chartHead>div{flex:1 0 auto;min-width:max-content}
+ #chart .chartHead #charted{white-space:nowrap;overflow-wrap:normal}
+ #chart .chartHead #fold{flex:none}
+}
+@media (orientation:landscape) and (max-width:540px){
+ #chart .chartHead{gap:4px;flex-wrap:wrap}
+ #chart .chartHead #charted{font-size:clamp(14px,3.5vw,18px)}
+ #chart .chartHead #hold{flex-basis:88px}
+}
 #chart #chartPause{flex:none;margin:0}
 #chart.parchment #chartPause,#pauseBox #pauseMap[hidden]{display:none!important}
 #chart #chartPause{min-height:42px;padding:6px 10px;font:bold 15px Georgia;background:#784421;color:#fff2cb;border-radius:3px;letter-spacing:0;text-transform:none}
