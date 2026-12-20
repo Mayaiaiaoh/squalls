@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Squalls • Kernow 0.81.1</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Squalls • Kernow 0.81.2</title>
 <meta name="theme-color" content="#041d31">
 <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" sizes="any">
@@ -5165,6 +5165,14 @@ vec4 beachFilm(vec2 q,float depth){
  float fade=swashRange.y*(1.-smoothstep(46.,63.,abs(cell-64.)))
    *(1.-smoothstep(9.,11.5,-depth))*(1.-smoothstep(33.,42.,depth))
    *(1.-smoothstep(90.,122.,length(q-cameraPosition.xz)));
+ // In a narrow cove the nearest shore switches to a side wall. Limit
+ // the beach film to the sandy run-up and let moving crests own open water.
+ if(swashAxis.x<0.){
+  float along=dot(offset,swashAxis.zw);
+  float offshore=dot(offset,vec2(-swashAxis.w,swashAxis.z))+28.;
+  fade*=smoothstep(-51.,-34.,along)*(1.-smoothstep(34.,48.,along))
+       *(1.-smoothstep(5.,13.,depth))*(1.-smoothstep(9.,19.,offshore));
+ }
  if(fade<=0.)return vec4(0.);
  return texture2D(swashState,vec2((cell+.5)/128.,(depth+12.5)/56.))*fade;
 }
